@@ -32,8 +32,6 @@ async function bootstrap() {
 	const httpOnly = parseBoolean(sessionHttpOnly);
 	const secure = parseBoolean(sessionSecure);
 
-	console.log('RAW ENV:', process.env.REDIS_URI);
-	console.log('REDIS_USER:', process.env.REDIS_USER);
 	const redis = new Redis(redisUri);
 	const redisStore = new RedisStore({
 		client: redis,

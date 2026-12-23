@@ -5,6 +5,8 @@
 	"license": "UNLICENSED",
 	"type": "module",
 	"scripts": {
+		"app:up": "docker compose up -d --wait --wait-timeout 60 && npm run db:generate && npm run db:push && npm run start:dev",
+		"app:down": "docker compose down",
 		"deploy": "nest deploy",
 		"build": "nest build",
 		"start": "nest start",

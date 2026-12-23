@@ -9,7 +9,7 @@ export class UsersController {
 	) {}
 
 	@Get()
-	start() {
-		return this.usersService.start();
+	listUsers() {
+		return this.usersService.listUsers();
 	}
 }

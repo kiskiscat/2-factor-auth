@@ -8,7 +8,7 @@ export class UsersService {
 		@Inject(PrismaService) private readonly prisma: PrismaService,
 	) {}
 
-	async start() {
-		return this.prisma.listUsers();
+	async listUsers() {
+		return this.prisma.models.User.all();
 	}
 }
