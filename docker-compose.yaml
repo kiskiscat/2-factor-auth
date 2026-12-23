@@ -1,5 +1,3 @@
-version: '3.7'
-
 services:
     database:
         container_name: postgres
@@ -19,11 +17,14 @@ services:
 
     redis:
         container_name: redis
-        image: redis:8.12
+        image: redis:8
         restart: always
         ports:
-            - 6000:6000
-        command: redis-server --requirepass ${REDIS_PASSWORD}
+            - '6000:6000'
+        command: >
+            redis-server
+            --port 6000
+            --requirepass ${REDIS_PASSWORD}
         volumes:
             - redis_data:/data
         networks:
