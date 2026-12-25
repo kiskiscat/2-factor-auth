@@ -1,11 +1,11 @@
-import { ValidationPipe } from '@nestjs/common';
+import { StandardSchemaValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { RedisStore } from 'connect-redis';
 import cookieParser from 'cookie-parser';
 import expressSession from 'express-session';
-import { Redis } from 'ioredis';
 import ms, { StringValue } from 'ms';
+import { createClient } from 'redis';
 import 'reflect-metadata';
 
 import { AppModule } from './endpoints/app.module.js';
@@ -32,7 +32,11 @@ async function bootstrap() {
 	const httpOnly = parseBoolean(sessionHttpOnly);
 	const secure = parseBoolean(sessionSecure);
 
-	const redis = new Redis(redisUri);
+	const redis = createClient({ url: redisUri });
+
+	redis.on('error', () => console.error('Redis connection error'));
+	await redis.connect();
+
 	const redisStore = new RedisStore({
 		client: redis,
 		prefix: sessionFolder,
@@ -53,11 +57,10 @@ async function bootstrap() {
 		},
 		store: redisStore,
 	});
-	// const validationPipe = new ValidationPipe({ transform: true });
 
 	app.use(cookieParserMiddleware);
 	app.use(expressSessionMiddleware);
-	// app.useGlobalPipes(validationPipe);
+	app.useGlobalPipes(new StandardSchemaValidationPipe());
 	app.enableCors({
 		origin: allowedOrigin,
 		credentials: true,

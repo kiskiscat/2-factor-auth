@@ -324,6 +324,13 @@
                   "kind": "scalar"
                 }
               },
+              "password": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "picture": {
                 "nullable": true,
                 "type": {
@@ -394,6 +401,9 @@
                 },
                 "isVerified": {
                   "column": "is_verified"
+                },
+                "password": {
+                  "column": "password"
                 },
                 "picture": {
                   "column": "picture"
@@ -643,6 +653,11 @@
                   },
                   "nullable": false
                 },
+                "password": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
                 "picture": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
@@ -718,7 +733,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "d1177ab7c8836fffd2bc3713ab43f2e8f81a760a8760ef5609155219cdaa5b2b"
+    "storageHash": "2a2ffd8c1aa9c01b6e810898ab507214e0a82839d813c33fdfae669f415d6a02"
   },
   "execution": {
     "executionHash": "c2e31464c7f5468f67fe19b5577d920270c80898ccc6c74061ba50b49a316db0",

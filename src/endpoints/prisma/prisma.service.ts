@@ -5,19 +5,23 @@ import { createDb, type Database } from '../../prisma/db.js';
 
 @Injectable()
 export class PrismaService implements OnModuleDestroy {
-	private readonly db: Database;
+	private readonly database: Database;
 
 	constructor(@Inject(ConfigService) config: ConfigService) {
 		const postgresUri = config.getOrThrow<string>('POSTGRES_URI');
 
-		this.db = createDb(postgresUri);
+		this.database = createDb(postgresUri);
 	}
 
 	get models() {
-		return this.db.orm.public;
+		return this.database.orm.public;
+	}
+
+	get enums() {
+		return this.database.enums;
 	}
 
 	async onModuleDestroy() {
-		await this.db.close();
+		await this.database.close();
 	}
 }

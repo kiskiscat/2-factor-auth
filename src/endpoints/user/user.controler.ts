@@ -1,4 +1,4 @@
-import { Controller, Get, Inject } from '@nestjs/common';
+import { Controller, Get, Inject, Post } from '@nestjs/common';
 
 import { UsersService } from './user.service.js';
 
@@ -9,7 +9,17 @@ export class UsersController {
 	) {}
 
 	@Get()
-	listUsers() {
+	finById() {
+		return this.usersService.listUsers();
+	}
+
+	@Get()
+	finByEmail() {
+		return this.usersService.listUsers();
+	}
+
+	@Post()
+	create() {
 		return this.usersService.listUsers();
 	}
 }

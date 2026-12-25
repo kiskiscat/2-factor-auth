@@ -13,5 +13,5 @@ export const parseBoolean = (value: unknown): boolean => {
 		return false;
 	}
 
-	throw new Error(`Cannot transform ${value} into logical type`);
+	throw new Error(`Cannot transform into logical type`);
 };
